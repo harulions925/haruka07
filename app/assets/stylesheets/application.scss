@@ -1,0 +1,149 @@
+@import "rooms";
+@import "reservations";
+@import "tops";
+
+/* Base layout */
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Header */
+header {
+  background-color: #2C3E50;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header a {
+  color: white !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+header a:hover {
+  color: #f8f9fa !important;
+}
+
+.site-logo {
+  height: 50px;
+  width: auto;
+}
+
+/* Guest links */
+.guest-links a {
+  margin-right: 20px;
+}
+
+/* Dropdown */
+.dropdown-toggle {
+  color: white !important;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dropdown-toggle::after {
+  content: "›";
+  border: none;
+  font-size: 22px;
+  vertical-align: middle;
+}
+
+.dropdown-menu {
+  border-radius: 16px;
+  border: none;
+  background-color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  padding: 12px 0;
+  min-width: 220px;
+}
+
+.dropdown-item {
+  padding: 10px 20px;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #333 !important;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: #333 !important;
+}
+
+/* Form layout */
+.form-container {
+  max-width: 600px;
+  margin: 10px auto 20px;
+  padding: 0 20px;
+}
+
+h2 {
+  text-align: center;
+}
+
+.form-container h2 {
+  margin-bottom: 20px;
+}
+
+.form-container input,
+.form-container textarea {
+  width: 100%;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* Detail layout */
+.room-detail {
+  text-align: center;
+}
+
+.detail-item {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.detail-item p {
+  margin-bottom: 8px;
+}
+
+/* File upload */
+.file-upload {
+  display: flex;
+  justify-content: center;
+  margin-left: 60px;
+}
+
+.file-upload input[type="file"] {
+  width: auto;
+}
+
+/* Footer */
+footer {
+  background-color: #2C3E50;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 0;
+}
+
+footer p {
+  margin: 0;
+  font-size: 14px;
+}

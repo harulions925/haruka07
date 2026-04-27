@@ -1,0 +1,49 @@
+<div class="form-container">
+  <h2>予約情報編集</h2>
+
+  <%= form_with model: @reservation do |f| %>
+    <div class="detail-item">
+      <p>
+        <%= f.label :start_day, "チェックイン日" %>
+      </p>
+      <p>
+        <%= f.date_field :start_day %>
+      </p>
+      <% @reservation.errors.full_messages_for(:start_day).each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="detail-item">
+      <p>
+        <%= f.label :end_day, "チェックアウト日" %>
+      </p>
+      <p>
+        <%= f.date_field :end_day %>
+      </p>
+      <% @reservation.errors.full_messages_for(:end_day).each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="detail-item">
+      <p>
+        <%= f.label :people, "人数" %>
+      </p>
+      <p>
+        <%= f.number_field :people %>
+      </p>
+      <% @reservation.errors.full_messages_for(:people).each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "更新する" %>
+    </div>
+
+    <div class="actions">
+      <%= link_to "予約済施設一覧へ", reservations_path %>
+    </div>
+  <% end %>
+</div>

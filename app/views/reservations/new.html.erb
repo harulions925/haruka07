@@ -1,0 +1,65 @@
+<div class="form-container">
+  <h2>予約確認</h2>
+
+  <% if @reservation.errors.any? %>
+    <ul>
+      <% @reservation.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= form_with model: @reservation do |f| %>
+      <table>
+        <tr>
+          <td>チェックイン日</td>
+          <td><%= @reservation.start_day.strftime("%Y/%m/%d") %></td>
+        </tr>
+
+        <tr>
+          <td>チェックアウト日</td>
+          <td><%= @reservation.end_day.strftime("%Y/%m/%d") %></td>
+        </tr>
+
+        <tr>
+          <td>宿泊日数</td>
+          <td><%= (@reservation.end_day - @reservation.start_day).to_i %></td>
+        </tr>
+
+        <tr>
+          <td>人数</td>
+          <td><%= @reservation.people %></td>
+        </tr>
+
+        <tr>
+          <td>支払い金額</td>
+          <td><%= number_to_currency(@price, unit: "¥", format: "%u%n", precision: 0) %></td>
+        </tr>
+
+        <tr>
+          <%= f.hidden_field :room_id, value: @room.id %>
+          <%= f.hidden_field :start_day %>
+          <%= f.hidden_field :end_day %>
+          <%= f.hidden_field :people %>
+
+          <td>
+            <%= f.submit "予約を確定する" %>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <%= link_to "ルーム詳細に戻る", room_path(@room) %>
+          </td>
+        </tr>
+      </table>
+
+      <div>
+        <ul>
+          <li>
+            <%= link_to "トップページへ", root_path %>
+          </li>
+        </ul>
+      </div>
+  <% end %>
+</div>
