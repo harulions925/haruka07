@@ -1,0 +1,40 @@
+<div class="form-container">
+  <h2>予約が完了しました</h2>
+
+  <table class="reservation-complete-table">
+    <tr>
+      <th>予約した部屋</th>
+      <td><%= @reservation.room.name %></td>
+    </tr>
+
+    <tr>
+      <th>チェックイン日</th>
+      <td><%= @reservation.start_day.strftime("%Y/%m/%d") %></td>
+    </tr>
+
+    <tr>
+      <th>チェックアウト日</th>
+      <td><%= @reservation.end_day.strftime("%Y/%m/%d") %></td>
+    </tr>
+
+    <tr>
+      <th>合計金額</th>
+      <td>
+        <%= number_to_currency(
+              @price,
+              unit: "¥",
+              format: "%u%n",
+              precision: 0
+            ) %>
+      </td>
+    </tr>
+  </table>
+
+  <div class="actions">
+    <%= link_to "予約済施設一覧へ", reservations_path %>
+  </div>
+
+  <div class="actions">
+    <%= link_to "トップページへ", root_path %>
+  </div>
+</div>

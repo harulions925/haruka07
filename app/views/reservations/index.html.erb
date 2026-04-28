@@ -1,0 +1,158 @@
+<h2>予約済施設一覧</h2>
+<div class="container">
+  <% @reservations.each do |reservation| %>
+    <div class="card mb-4 reservation-card">
+      <div class="row g-0">
+        <div class="col-md-4">
+          <% if reservation.room.image.attached? %>
+            <%= image_tag reservation.room.image,
+                  class: "reservation-card-image" %>
+          <% else %>
+            <%= image_tag "default-image.png",
+                  class: "reservation-card-image" %>
+          <% end %>
+        </div>
+
+        <div class="col-md-8">
+          <div class="card-body">
+            <h4 class="card-title">
+              <%= reservation.room.name %>
+            </h4>
+
+            <p class="card-text">
+              <%= reservation.room.introduction %>
+            </p>
+
+            <p>
+              合計料金：
+              <%= number_to_currency(
+                    reservation.room.price *
+                    reservation.people *
+                    (reservation.end_day - reservation.start_day).to_i,
+                    unit: "¥",
+                    format: "%u%n",
+                    precision: 0
+                  ) %>
+            </p>
+
+            <p>
+              チェックイン日：
+              <%= reservation.start_day.strftime("%Y/%m/%d") %>
+            </p>
+
+            <p>
+              チェックアウト日：
+              <%= reservation.end_day.strftime("%Y/%m/%d") %>
+            </p>
+
+            <p>
+              予約確定日時：
+              <%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %>
+            </p>
+
+            <p>
+              宿泊人数：
+              <%= reservation.people %>人
+            </p>
+
+            <%= link_to "編集",
+                  edit_reservation_path(reservation),
+                  class: "btn btn-primary" %>
+
+            <button
+              type="button"
+              class="btn btn-danger"
+              data-bs-toggle="modal"
+              data-bs-target="#deleteReservationModal<%= reservation.id %>"
+            >
+              削除
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="deleteReservationModal<%= reservation.id %>"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              予約を削除しますか？
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="閉じる"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <% if reservation.room.image.attached? %>
+              <%= image_tag reservation.room.image, size: "300x200" %>
+            <% else %>
+              <%= image_tag "default-image.png", size: "300x200" %>
+            <% end %>
+
+            <p>
+              施設名：
+              <%= reservation.room.name %>
+            </p>
+
+            <p>
+              料金：
+              <%= number_to_currency(
+                    reservation.room.price *
+                    reservation.people *
+                    (reservation.end_day - reservation.start_day).to_i,
+                    unit: "¥",
+                    format: "%u%n",
+                    precision: 0
+                  ) %>
+            </p>
+
+            <p>
+              チェックイン日：
+              <%= reservation.start_day.strftime("%Y/%m/%d") %>
+            </p>
+
+            <p>
+              チェックアウト日：
+              <%= reservation.end_day.strftime("%Y/%m/%d") %>
+            </p>
+
+            <p>
+              宿泊人数：
+              <%= reservation.people %>人
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              キャンセル
+            </button>
+
+            <%= button_to "削除する",
+                  reservation_path(reservation),
+                  method: :delete,
+                  class: "btn btn-danger" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="actions">
+  <%= link_to "トップページへ", root_path %>
+</div>

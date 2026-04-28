@@ -1,0 +1,36 @@
+<div class="top-hero">
+  <h1>
+    ポテパンシェアで<br>
+    まだ体験したことのない旅をしよう
+  </h1>
+
+  <div class="search-box">
+    <%= form_with url: search_path, method: :get, local: true do |f| %>
+      <p>
+        <%= f.select(
+              :area,
+              [
+                ["東京", "東京"],
+                ["大阪", "大阪"],
+                ["京都", "京都"],
+                ["札幌", "札幌"]
+              ],
+              { include_blank: "エリアを選択" },
+              { class: "form-select" }
+            ) %>
+      </p>
+
+      <p>
+        <%= f.text_field(
+              :keyword,
+              placeholder: "キーワードを入力",
+              class: "form-control"
+            ) %>
+      </p>
+
+      <p>
+        <%= f.submit "検索する", class: "btn btn-primary" %>
+      </p>
+    <% end %>
+  </div>
+</div>

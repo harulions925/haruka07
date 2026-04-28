@@ -1,0 +1,65 @@
+<div class="form-container">
+  <h2>施設登録</h2>
+
+  <%= form_with model: @room do |f| %>
+    <div class="detail-item">
+      <p>
+        <%= f.label :name, "施設名" %>
+      </p>
+      <p>
+        <%= f.text_field :name %>
+      </p>
+      <% @room.errors.full_messages_for(:name).each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="detail-item">
+      <p>
+        <%= f.label :introduction, "施設詳細" %>
+      </p>
+      <p>
+        <%= f.text_area :introduction %>
+      </p>
+      <% @room.errors.full_messages_for(:introduction).each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="detail-item">
+      <p>
+        <%= f.label :price, "料金" %>
+      </p>
+      <p>
+        <%= f.number_field :price %>
+      </p>
+      <% @room.errors.full_messages_for(:price).each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="detail-item">
+      <p>
+        <%= f.label :address, "住所" %>
+      </p>
+      <p>
+        <%= f.text_field :address %>
+      </p>
+      <% @room.errors.full_messages_for(:address).each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "登録完了する" %>
+    </div>
+
+    <div class="actions">
+      <%= link_to "登録済施設一覧へ", rooms_path %>
+    </div>
+
+    <div class="actions">
+      <%= link_to "トップページへ", root_path %>
+    </div>
+  <% end %>
+</div>

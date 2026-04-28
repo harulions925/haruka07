@@ -1,0 +1,43 @@
+<div class="form-container">
+  <h2>プロフィールの編集</h2>
+
+  <%= form_with model: @user do |f| %>
+    <div class="detail-item">
+      <p>
+        <%= f.label :avatar, "アイコン画像" %>
+      </p>
+
+      <div class="file-upload">
+        <%= f.file_field :avatar %>
+      </div>
+    </div>
+
+    <div class="detail-item">
+      <p>
+        <%= f.label :name, "名前" %>
+      </p>
+
+      <p>
+        <%= f.text_field :name %>
+      </p>
+    </div>
+
+    <div class="detail-item">
+      <p>
+        <%= f.label :profile, "自己紹介" %>
+      </p>
+
+      <p>
+        <%= f.text_area :profile %>
+      </p>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "編集を完了する" %>
+    </div>
+
+    <div class="actions">
+      <%= link_to "トップページへ", root_path %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,26 @@
+<div class="form-container">
+  <h2>アカウントページ</h2>
+
+  <% if user_signed_in? %>
+    <% if @user.id == current_user.id %>
+      <div class="detail-item">
+        <p>名前</p>
+        <p><%= @user.name %></p>
+      </div>
+
+      <div class="detail-item">
+        <p>メールアドレス</p>
+        <p><%= @user.email %></p>
+      </div>
+
+      <div class="detail-item">
+        <p>パスワード</p>
+        <p>********</p>
+      </div>
+
+      <div class="actions">
+        <%= link_to "トップページへ", root_path %>
+      </div>
+    <% end %>
+  <% end %>
+</div>
